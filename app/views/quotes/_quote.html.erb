@@ -1,0 +1,63 @@
+<div id="<%= dom_id quote %>">
+  <h4>
+    <strong>Quote text:</strong> <br>
+    <%= quote.quote_text %>
+  </h4>
+
+  <p>
+    <strong>Publication year:</strong>
+    <%= quote.publication_year %>
+  </p>
+
+  <% if quote.categories.any? %>
+    <p>
+      <strong>Categories:</strong>
+      <%= quote.categories.map(&:name).join(", ") %>
+    </p>
+  <% end %>  
+
+  <p>
+    <strong>Comment:</strong>
+    <%= quote.comment %>
+  </p>
+
+  <% if current_user && (quote.user_id == current_user.id || is_administrator?) %>
+    <p>
+      <strong>Is public:</strong>
+      <%= quote.is_public %>
+    </p>
+
+    <p>
+      <strong>User:</strong>
+      <%= quote.user_id %>
+    </p>
+
+    <p>
+      <strong>Philosopher id:</strong>
+      <%= quote.philosopher_id %>
+    </p>
+  <% end %>
+
+  <!--checking philopser is present and his data fields-->
+  <% if quote.philosopher.present? %> 
+    <h3>Philosopher Information</h3>
+    <p><strong>Name:</strong> <%= quote.philosopher.first_name %> <%= quote.philosopher.last_name %></p>
+    
+    <% if quote.philosopher.birth_year.present? %>
+      <p><strong>Born:</strong> <%= quote.philosopher.birth_year %></p>
+    <% end %>
+    
+    <% if quote.philosopher.death_year.present? %>
+      <p><strong>Died:</strong> <%= quote.philosopher.death_year %></p>
+    <% end %>
+    
+    <% if quote.philosopher.biography.present? %>
+      <p><strong>Biography:</strong> <%= quote.philosopher.biography %></p>
+    <% end %>
+  <% else %>
+    <p><em>No philosopher information available for this quote.</em></p>
+  <% end %>
+
+
+
+</div>

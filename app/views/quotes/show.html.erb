@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @quote %>
+
+<div>
+  <% if current_user && (@quote.user_id == current_user.id || is_administrator?) %>
+    <%= link_to "Edit this quote", edit_quote_path(@quote) %> |
+  <% end %>
+  <%= link_to "Back to quotes", quotes_path %>  
+<!-- button for delete quote its only showing and working for quote owner and admin -->
+  <% if current_user && (@quote.user_id == current_user.id || is_administrator?) %>
+    <%= button_to "Destroy this quote", @quote, method: :delete,class: "btn btn-danger" %>
+  <% end %>
+  
+
+  
+  
+
+</div>

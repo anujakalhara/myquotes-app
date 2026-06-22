@@ -1,0 +1,98 @@
+<!-- Display validation errors for Quote -->
+<% if @quote.errors.any? %>
+  <div class="alert alert-danger">
+    <ul>
+      <% @quote.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+
+<%= form_with(model: @quote, local: true) do |f| %>
+  <%= f.hidden_field :user_id, value: session[:user_id] %>
+
+  <div class="form-group mb-3">
+    <%= f.text_area :quote_text, placeholder: 'Enter your quote', class: 'form-control' %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= f.number_field :publication_year, placeholder: 'Publication year (optional)', class: 'form-control' %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= f.text_area :comment, placeholder: 'Any comments about this quote', class: 'form-control' %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= f.label :is_public do %>
+      Public
+      <%= f.check_box :is_public, class: "form-check-input" %>
+    <% end %>
+  </div>
+
+  <div class="form-group mb-3">
+    <h5>Philosopher Information</h5>
+    <%= f.fields_for :philosopher do |p_fields| %>
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <%= p_fields.label :first_name, "First Name" %>
+          <%= p_fields.text_field :first_name, class: 'form-control', placeholder: 'Enter first name' %>
+        </div>
+        <div class="col-md-6">
+          <%= p_fields.label :last_name, "Last Name" %>
+          <%= p_fields.text_field :last_name, class: 'form-control', placeholder: 'Enter last name' %>
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-md-6">
+          <%= p_fields.label :birth_year, "Birth Year" %>
+          <%= p_fields.number_field :birth_year, class: 'form-control', placeholder: 'e.g., 1850' %>
+        </div>
+        <div class="col-md-6">
+          <%= p_fields.label :death_year, "Death Year" %>
+          <%= p_fields.number_field :death_year, class: 'form-control', placeholder: 'e.g., 1900' %>
+        </div>
+      </div>
+      <div class="mb-2">
+        <%= p_fields.label :biography, "Biography" %>
+        <%= p_fields.text_area :biography, class: 'form-control', rows: 3, placeholder: 'Enter  biography' %>
+      </div>
+    <% end %>
+
+<!-- quote categories selection -->
+  <div id="categories-container">
+    <%= f.fields_for :quote_categories do |qc_fields| %>
+      <div class="category-field row mb-2">
+        <div class="col-auto">
+          <%= qc_fields.label :category_id, "Category", class: "form-label d-inline-block me-2" %>
+          <%= qc_fields.select :category_id, Category.all.collect { |c| [c.name, c.id] },
+            { include_blank: true }, class: "form-control d-inline-block" %>
+        </div>
+        <div class="col-auto align-self-end">
+          <%= link_to '[-] Remove this category', '#', class: 'remove-category', style: "color: red; text-decoration: none;" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-3">
+    <%= f.submit(@quote.persisted? ? 'Update Quote' : 'Create Quote', class: 'btn btn-primary btn-lg') %>
+  </div>
+<% end %>
+
+<!-- js handle category field removal  -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('remove-category')) {
+      e.preventDefault();
+      const categoryFields = document.querySelectorAll('.category-field');
+      if (categoryFields.length > 1) {
+        e.target.closest('.category-field').remove();
+      }
+    }
+  });
+});
+</script>

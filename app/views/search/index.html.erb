@@ -1,0 +1,28 @@
+<h3 style="padding-top: 10px;">Search for quotes by category</h3>
+
+<%= form_tag search_path, method: :get do %>
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= text_field_tag :quote_query, params[:quote_query], placeholder: 'Enter a category name', class: "form-control" %>
+  </div>
+  <%= submit_tag 'Search Quotes', class: "btn btn-primary" %>
+<% end %>
+<!-- search results -->
+<% if params[:quote_query].present? %>
+  <% if @results.present? %>
+    <h4 style="padding-top: 15px;">Results:</h4>
+    <% @results.each do |quote| %>
+      <h5 class="text-primary">
+        <%= link_to quote.quote_text, quote_path(quote), style: "text-decoration: none; color: #0d6efd;" %>
+      </h5>
+      <% if quote.philosopher.present? %>
+        <p>— <%= quote.philosopher.first_name %> <%= quote.philosopher.last_name %> (<%= quote.publication_year %>)</p>
+      <% end %>
+      <% if quote.comment.present? %>
+        <p><em>Comment:</em> <%= quote.comment %></p>
+      <% end %>
+      <br />
+    <% end %>
+  <% else %>
+    <p>No matching quotes found.</p>
+  <% end %>
+<% end %>
